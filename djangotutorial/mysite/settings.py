@@ -25,7 +25,38 @@ SECRET_KEY = 'django-insecure-i_r+gt%s=oi36i!$!&rw0xv6v1py*+lgpe$m(b1vh=hj$kdw)9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+import os
+
+# Static files
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+
+# ALLOWED_HOSTS for production
+ALLOWED_HOSTS = [
+    'swe1-app-env.eba-kumuuhrt.us-east-2.elasticbeanstalk.com',
+    '.elasticbeanstalk.com',
+    'localhost',
+    '127.0.0.1'
+]
+
+# Debug setting - False for production
+DEBUG = False
+
+# import os
+
+# # At the bottom of settings.py, add:
+# if 'RDS_DB_NAME' in os.environ:
+#     # Production settings for EB
+#     DEBUG = False
+#     ALLOWED_HOSTS = ['.elasticbeanstalk.com', 'localhost', '127.0.0.1']
+# else:
+#     # Local development settings
+#     DEBUG = True
+#     ALLOWED_HOSTS = []
+
+# # Static files (same for both)
+# STATIC_URL = '/static/'
+# STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 
 # Application definition
