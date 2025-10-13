@@ -1,0 +1,52 @@
+python manage.py shell -c "
+import os
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings')
+import django
+django.setup()
+from polls.models import Question, Choice
+from django.utils import timezone
+
+# Delete the incomplete test poll
+Question.objects.filter(id=1).delete()
+print('Deleted incomplete test poll')
+
+# Create sample polls
+print('Creating sample polls...')
+
+# Poll 1: Favorite Color
+q1 = Question(question_text='What is your favorite color?', pub_date=timezone.now())
+q1.save()
+q1.choice_set.create(choice_text='Red', votes=0)
+q1.choice_set.create(choice_text='Blue', votes=0)
+q1.choice_set.create(choice_text='Green', votes=0)
+print(f'Created poll: {q1.question_text}')
+
+# Poll 2: Favorite Programming Language
+q2 = Question(question_text='What is your favorite programming language?', pub_date=timezone.now())
+q2.save()
+q2.choice_set.create(choice_text='Python', votes=0)
+q2.choice_set.create(choice_text='JavaScript', votes=0)
+q2.choice_set.create(choice_text='Java', votes=0)
+print(f'Created poll: {q2.question_text}')
+
+# Poll 3: Best Framework
+q3 = Question(question_text='Which web framework do you prefer?', pub_date=timezone.now())
+q3.save()
+q3.choice_set.create(choice_text='Django', votes=0)
+q3.choice_set.create(choice_text='Flask', votes=0)
+q3.choice_set.create(choice_text='FastAPI', votes=0)
+q3.choice_set.create(choice_text='Express.js', votes=0)
+print(f'Created poll: {q3.question_text}')
+
+# Poll 4: Learning Platform
+q4 = Question(question_text='Where do you prefer to learn programming?', pub_date=timezone.now())
+q4.save()
+q4.choice_set.create(choice_text='Online courses', votes=0)
+q4.choice_set.create(choice_text='Documentation', votes=0)
+q4.choice_set.create(choice_text='YouTube tutorials', votes=0)
+q4.choice_set.create(choice_text='Books', votes=0)
+print(f'Created poll: {q4.question_text}')
+
+print('Sample polls created successfully!')
+print(f'Total polls: {Question.objects.count()}')
+"
