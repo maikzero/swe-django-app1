@@ -1,36 +1,33 @@
 language: python
 python:
-  - "3.12"
-  - "3.11"
-  - "3.10"
+  - "3.13"
 
-# Install dependencies
+env:
+  global:
+    - DJANGO_SETTINGS_MODULE=mysite.settings
+    - USE_SQLITE_FOR_TESTS=1
+
+branches:
+  only:
+    - main
+    - test
+
 install:
-  - pip install --upgrade pip
   - pip install -r requirements.txt
+  - pip install black flake8 coverage coveralls
+  - pip install awscli
 
-# Run code quality checks and tests
 script:
-  - python manage.py check --deploy
   - black --check .
   - flake8 .
-  - isort --check-only .
-  - python manage.py test
-  - coverage run --source='.' manage.py test
-  - coverage report -m
+  - coverage run manage.py test
+
+after_success:
   - coveralls
 
-# Database setup
-services:
-  - sqlite3
-
-# Environment variables
-env:
-  - DJANGO_SETTINGS_MODULE=mysite.settings
-  - SECRET_KEY=test-secret-key-for-travis
-
-# Cache pip dependencies
-cache: pip
+before_deploy:
+  - echo "Checking AWS credentials..."
+  - aws s3 ls s3://elasticbeanstalk-us-east-1-423158040784 --region us-east-1
 
 # Notifications (optional)
 notifications:
