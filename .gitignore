@@ -20,10 +20,20 @@ db.sqlite3-journal
 # Elastic Beanstalk
 .elasticbeanstalk/
 *.war
-EOF
 
 # Archive files
 *.zip
 *.tar
 *.gz
 *.7z
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
