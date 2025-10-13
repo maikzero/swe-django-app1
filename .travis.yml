@@ -1,6 +1,7 @@
 language: python
 python:
   - "3.12"
+  - "3.13"
 
 env:
   global:
@@ -27,7 +28,7 @@ after_success:
 
 before_deploy:
   - echo "Checking AWS credentials..."
-  - aws s3 ls s3://elasticbeanstalk-us-east-1-423158040784 --region us-east-1
+  - aws s3 ls s3://elasticbeanstalk-us-east-1-391277995992 --region us-east-1
 
 # Notifications (optional)
 notifications:
@@ -40,11 +41,5 @@ deploy:
   app: djangotutorial
   env: djangotutorial-dev
   bucket_name: elasticbeanstalk-us-east-1-391277995992
-  bucket_path: djangotutorial
-  access_key_id:
-    secure: $AWS_ACCESS_KEY_ID
-  secret_access_key:
-    secure: $AWS_SECRET_ACCESS_KEY
   on:
     branch: main
-    condition: $TRAVIS_PYTHON_VERSION = "3.12"
