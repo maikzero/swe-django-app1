@@ -3,21 +3,35 @@ python:
   - "3.8"
   - "3.9"
   - "3.10"
-  - "3.11"
   - "3.12"
   - "3.13"
 
+env:
+  global:
+    - DJANGO_SETTINGS_MODULE=mysite.settings
+    - USE_SQLITE_FOR_TESTS=1
+
+branches:
+  only:
+    - main
+    - test
 
 install:
   - pip install -r requirements.txt
-  - pip install coverage coveralls
+  - pip install black flake8 coverage coveralls
+  - pip install awscli
 
 script:
+  - black --check .
+  - flake8 .
   - coverage run manage.py test
-  - coverage report
 
 after_success:
   - coveralls
+
+before_deploy:
+  - echo "Checking AWS credentials..."
+  - aws s3 ls s3://elasticbeanstalk-us-east-1-391277995992 --region us-east-1
 
 # Only deploy from main branch
 deploy:
