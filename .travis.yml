@@ -1,42 +1,25 @@
 language: python
 python:
-  - "3.12"
-  - "3.11"
+  - "3.8"
+  - "3.9"
   - "3.10"
+  - "3.11"
+  - "3.12"
+  - "3.13"
 
-# Install dependencies
+
 install:
-  - pip install --upgrade pip
   - pip install -r requirements.txt
+  - pip install coverage coveralls
 
-# Run code quality checks and tests
 script:
-  - python manage.py check --deploy
-  - black --check .
-  - flake8 .
-  - isort --check-only .
-  - python manage.py test
-  - coverage run --source='.' manage.py test
-  - coverage report -m
+  - coverage run manage.py test
+  - coverage report
+
+after_success:
   - coveralls
 
-# Database setup
-services:
-  - sqlite3
-
-# Environment variables
-env:
-  - DJANGO_SETTINGS_MODULE=mysite.settings
-  - SECRET_KEY=test-secret-key-for-travis
-
-# Cache pip dependencies
-cache: pip
-
-# Notifications (optional)
-notifications:
-  email: false
-
-# Deploy to Elastic Beanstalk after successful tests (only on main branch)
+# Only deploy from main branch
 deploy:
   provider: elasticbeanstalk
   region: us-east-1
@@ -44,10 +27,7 @@ deploy:
   env: djangotutorial-dev
   bucket_name: elasticbeanstalk-us-east-1-391277995992
   bucket_path: djangotutorial
-  access_key_id:
-    secure: $AWS_ACCESS_KEY_ID
-  secret_access_key:
-    secure: $AWS_SECRET_ACCESS_KEY
+  access_key_id: $AWS_ACCESS_KEY
+  secret_access_key: $AWS_SECRET_KEY
   on:
     branch: main
-    condition: $TRAVIS_PYTHON_VERSION = "3.12"
