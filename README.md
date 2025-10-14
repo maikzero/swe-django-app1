@@ -3,7 +3,7 @@
 A Django web application for creating and voting on polls, deployed on AWS Elastic Beanstalk.
 
 [![Build Status](https://app.travis-ci.com/maikzero/swe-django-app1.svg?branch=main)](https://app.travis-ci.com/maikzero/swe-django-app1)
-[![Coverage Status](https://coveralls.io/repos/github/maikzero/swe-django-app1/badge.svg?branch=main)](https://coveralls.io/github/maikzero/swe-django-app1?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/maikzero/swe-django-app1/badge.svg?branch=main)](https://coveralls.io/github/maikzero/swe-django-app1)
 
 ## Features
 
