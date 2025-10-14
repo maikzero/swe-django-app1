@@ -29,19 +29,11 @@ script:
 after_success:
   - coveralls
 
-before_deploy:
-  - echo "Checking AWS credentials..."
-  - aws s3 ls s3://elasticbeanstalk-us-east-1-391277995992 --region us-east-1
-
-# Only deploy from main branch
 deploy:
   provider: elasticbeanstalk
-  region: us-east-1
-  app: djangotutorial
-  env: djangotutorial-dev
-  bucket_name: elasticbeanstalk-us-east-1-391277995992
-  bucket_path: djangotutorial
-  access_key_id: $AWS_ACCESS_KEY
-  secret_access_key: $AWS_SECRET_KEY
+  region: "us-east-1"
+  app: "djangotutorial"
+  env: "djangotutorial-dev"
   on:
     branch: main
+  skip_cleanup: true
