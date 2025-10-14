@@ -6,7 +6,7 @@ from django.views import generic
 
 from .models import Choice, Question
 
-from django.template import loader
+# from django.template import loader
 
 
 class IndexView(generic.ListView):
