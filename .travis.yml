@@ -1,8 +1,5 @@
 language: python
 python:
-  - "3.8"
-  - "3.9"
-  - "3.10"
   - "3.12"
   - "3.13"
 
@@ -34,6 +31,9 @@ deploy:
   region: "us-east-1"
   app: "djangotutorial"
   env: "djangotutorial-dev"
+  bucket: "elasticbeanstalk-us-east-1-391277995992"
+  access_key_id: $AWS_ACCESS_KEY_ID
+  secret_access_key: $AWS_SECRET_ACCESS_KEY
   on:
     branch: main
   skip_cleanup: true
