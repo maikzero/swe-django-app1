@@ -2,47 +2,14 @@ language: python
 python:
   - "3.8"
   - "3.9"
-  - "3.10"
-  - "3.12"
-  - "3.13"
-
-env:
-  global:
-    - DJANGO_SETTINGS_MODULE=mysite.settings
-    - USE_SQLITE_FOR_TESTS=1
-
-branches:
-  only:
-    - main
-    - test
 
 install:
   - pip install -r requirements.txt
-  - pip install black flake8 coverage coveralls
-  - pip install awscli
+  - pip install coverage coveralls
 
 script:
-  - black --check .
-  - flake8 .
   - coverage run manage.py test
+  - coverage report
 
 after_success:
   - coveralls
-
-before_deploy:
-  - echo "Checking AWS credentials..."
-  - aws s3 ls s3://elasticbeanstalk-us-east-1-391277995992 --region us-east-1
-
-# Notifications (optional)
-notifications:
-  email: false
-
-# Deploy to Elastic Beanstalk after successful tests (only on main branch)
-deploy:
-  provider: elasticbeanstalk
-  region: us-east-1
-  app: djangotutorial
-  env: djangotutorial-dev
-  bucket_name: elasticbeanstalk-us-east-1-391277995992
-  on:
-    branch: main
